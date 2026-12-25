@@ -102,6 +102,11 @@ rec {
         runHook postInstall
       '';
 
+      passthru = {
+        luaModule = lua;
+        requiredLuaModules = [ lua ];
+      };
+
       meta = {
         description = "Widgets for Awesome window manager";
         homepage = "https://github.com/streetturtle/awesome-wm-widgets";
